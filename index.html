@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Pranay ♡</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-pink: #fce4ec; 
+            --env-red: #9b1c1c; 
+            --env-red-bright: #c0392b;
+            --paper-light: #fffdf5;
+            --shadow: rgba(0, 0, 0, 0.3);
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: var(--bg-pink);
+            margin: 0;
+            overflow: hidden;
+            font-family: 'Poppins', sans-serif;
+            /* PRO TEXTURE: Fixed Pattern + Gradient Glow */
+            background: 
+                radial-gradient(circle, rgba(255,255,255,0.8) 0%, rgba(252,228,236,1) 70%),
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 24 24'%3E%3Cpath fill='%23ffffff' d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/%3E%3C/svg%3E");
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+            perspective: 1500px;
+            margin-top: 50px;
+        }
+
+        /* ENVELOPE DESIGN WITH 3D LAYERING */
+        .envelope-wrapper {
+            position: relative;
+            width: 340px;
+            height: 220px;
+            background-color: var(--env-red);
+            border-radius: 0 0 12px 12px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.25);
+            cursor: pointer;
+            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform-style: preserve-3d;
+        }
+
+        .envelope-wrapper:hover {
+            transform: translateY(-5px) rotateX(5deg);
+        }
+
+        /* Realistic Interior "Pocket" Shadow */
+        .envelope-wrapper::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.4), transparent);
+            z-index: 2;
+            border-radius: 0 0 12px 12px;
+        }
+
+        /* 3D Flap with highlight */
+        .flap {
+            position: absolute;
+            top: 0;
+            width: 0; height: 0;
+            border-left: 170px solid transparent;
+            border-right: 170px solid transparent;
+            border-top: 120px solid var(--env-red-bright);
+            transform-origin: top;
+            transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 5;
+            filter: drop-shadow(0 4px 10px rgba(0,0,0,0.3));
+        }
+
+        /* Premium Letter with "Paper Texture" shadow */
+        .letter {
+            position: absolute;
+            bottom: 10px;
+            left: 20px;
+            width: 300px;
+            height: 180px;
+            background: var(--paper-light);
+            padding: 25px;
+            border-radius: 4px;
+            box-sizing: border-box;
+            z-index: 3;
+            opacity: 0;
+            transform: translateY(0) scale(0.9);
+            transition: all 0.9s cubic-bezier(0.19, 1, 0.22, 1);
+            box-shadow: inset 0 0 30px rgba(0,0,0,0.02), 0 10px 20px rgba(0,0,0,0.1);
+            overflow-y: auto;
+        }
+
+        .letter h2 {
+            font-size: 18px;
+            color: var(--env-red);
+            margin: 0 0 10px 0;
+            text-align: center;
+        }
+
+        .letter p {
+            font-family: 'Dancing Script', cursive;
+            font-size: 14px;
+            color: #333;
+            line-height: 1.6;
+            text-align: center;
+        }
+
+        .heart-seal {
+            position: absolute;
+            top: 90px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 35px;
+            z-index: 6;
+            transition: all 0.4s ease;
+            filter: drop-shadow(0 5px 15px rgba(0,0,0,0.4));
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: translateX(-50%) scale(1); }
+            50% { transform: translateX(-50%) scale(1.1); }
+            100% { transform: translateX(-50%) scale(1); }
+        }
+
+        /* OPEN STATES */
+        .open .flap { transform: rotateX(180deg); z-index: 1; }
+        .open .heart-seal { opacity: 0; transform: translateX(-50%) scale(0); }
+        .open .letter {
+            opacity: 1;
+            transform: translateY(-170px) scale(1);
+            z-index: 10;
+            height: 320px; /* Perfectly sized for mobile */
+        }
+
+        .love-text {
+            margin-top: 50px;
+            font-size: 28px;
+            font-weight: 600;
+            color: #ff4d6d;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s ease;
+            text-shadow: 0 5px 15px rgba(255, 77, 109, 0.2);
+        }
+
+        .show-love { opacity: 1; transform: translateY(0); }
+
+        .by-text {
+            display: block;
+            margin-top: 15px;
+            font-size: 10px;
+            color: #999;
+            font-family: 'Poppins', sans-serif;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="envelope-wrapper" id="envelope">
+            <div class="flap"></div>
+            <div class="heart-seal">❤️</div>
+            
+            <div class="letter">
+                <div style="text-align:center; font-size: 24px;">💐</div>
+                <h2>For Pranay ❤️</h2>
+                <p>
+                    So this is a love letter for you bcz mai dikhati ny but yes I do love you very much 
+Teko ny pta how much I'm happy to have you in my life . Tu bohot accha h bass maybe mai kabhi acchi nhi houngi tere liye . Yarrrrr sorry for all gali galoch Tu deserve bhi krta h bkl jo hai  Itni cringe harkat ajtak kisi ke liye ny ki but chlo apke liye kr hi lete bass Tu jana mt baaki Or kya bolu  ily                 </p>
+                <span class="by-text">By charu</span>
+            </div>
+
+            <div style="position: absolute; bottom: 0; width: 100%; height: 100%; border-radius: 0 0 12px 12px; z-index: 4; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 0 0, 50% 50%, 0 0); background: var(--env-red);"></div>
+        </div>
+        <div class="love-text" id="status">love you ❤️</div>
+    </div>
+
+    <script>
+        const env = document.getElementById('envelope');
+        const status = document.getElementById('status');
+
+        env.addEventListener('click', () => {
+            env.classList.toggle('open');
+            if(env.classList.contains('open')) {
+                status.classList.add('show-love');
+            } else {
+                status.classList.remove('show-love');
+            }
+        });
+    </script>
+</body>
+</html>
